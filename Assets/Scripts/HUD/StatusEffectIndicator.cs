@@ -27,6 +27,7 @@ public class StatusEffectIndicator : MonoBehaviour
         indicatorEffect.SetActive(true);
         indicatorEffect.transform.Find("RadialProgressBar").GetComponent<CircularProgressBar>().
             ActivateCountdown(duration);
+        StatusSfx();
 
 
         indicatorCoroutine = StartCoroutine(EndIndicatorEffect(duration));
@@ -40,7 +41,7 @@ public class StatusEffectIndicator : MonoBehaviour
         indicatorEffect.SetActive(false);
         indicatorCoroutine = null;
 
-        StatusSfx();
+        
     }
 
     private void StatusSfx()
