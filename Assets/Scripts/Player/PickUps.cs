@@ -8,6 +8,7 @@ public class PickUps : MonoBehaviour
     private UIGameManager uiGameManager;
     [SerializeField] private AudioSource pickUpsSound;
     [SerializeField] private GameObject HealthUpText;
+    [SerializeField] private GameObject HeartUpText;
 
     void Start()
     {
@@ -29,6 +30,7 @@ public class PickUps : MonoBehaviour
 
         if (collision.CompareTag("MaxHealthBoost"))
         {
+            Instantiate(HeartUpText, gameObject.transform);
             playerHealth.ExtraHearts();
             PickUpsSfx();
             Destroy(collision.gameObject);
