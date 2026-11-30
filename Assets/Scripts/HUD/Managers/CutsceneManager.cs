@@ -1,6 +1,6 @@
 using Unity.Cinemachine;
 using UnityEngine;
-
+using System.Collections;
 public class CutsceneManager : MonoBehaviour
 {
     public GameObject backgroundBoss;
@@ -8,6 +8,7 @@ public class CutsceneManager : MonoBehaviour
     public GameObject preBackground;
     public GameObject postBackground;
     public CinemachineImpulseSource cameraShake;
+    [SerializeField] public Vector3 impulseVector;
     
     void Start()
     {
@@ -18,7 +19,7 @@ public class CutsceneManager : MonoBehaviour
     {
         if (waveNumber == 0)
         {
-            cameraShake.Invoke("GenerateImpulseWithVelocity", 0f);
+            cameraShake.GenerateImpulseWithVelocity(impulseVector);
         }
 
         if (waveNumber == 1)
