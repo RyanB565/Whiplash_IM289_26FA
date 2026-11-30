@@ -3118,6 +3118,8 @@ MonoBehaviour:
   pickUpsSound: {fileID: 1822451644}
   HealthUpText: {fileID: 2390706617646242898, guid: b445cc98f85eeae42aba2f316475afbb, type: 3}
   HeartUpText: {fileID: 8519881658653590346, guid: 489ceca9f557c484aa12a8549e8645bb, type: 3}
+  SpeedUpText: {fileID: 3249559348838105657, guid: 30c281a24499d5040ba74184c22a9bea, type: 3}
+  DamageUpText: {fileID: 3431170458224964139, guid: 1a5e51720a6aacb4f9f33a6727001832, type: 3}
 --- !u!114 &2074776339
 MonoBehaviour:
   m_ObjectHideFlags: 0

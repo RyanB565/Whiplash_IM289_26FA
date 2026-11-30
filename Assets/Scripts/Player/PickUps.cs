@@ -9,6 +9,9 @@ public class PickUps : MonoBehaviour
     [SerializeField] private AudioSource pickUpsSound;
     [SerializeField] private GameObject HealthUpText;
     [SerializeField] private GameObject HeartUpText;
+    [SerializeField] private GameObject SpeedUpText;
+    [SerializeField] private GameObject DamageUpText;
+    
 
     void Start()
     {
@@ -38,6 +41,7 @@ public class PickUps : MonoBehaviour
 
         if (collision.CompareTag("DamageBoost"))
         {
+            Instantiate(DamageUpText, gameObject.transform);
             playerController.DamageBoost();
             PickUpsSfx();
             Destroy(collision.gameObject);
@@ -45,6 +49,7 @@ public class PickUps : MonoBehaviour
 
         if (collision.CompareTag("SpeedBoost"))
         {
+            Instantiate(SpeedUpText, gameObject.transform);
             playerController.moveSpeed += 1f;
             PickUpsSfx();
             Destroy(collision.gameObject);
