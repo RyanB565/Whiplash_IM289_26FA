@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class BossLunge : MonoBehaviour
 {
@@ -24,6 +25,10 @@ public class BossLunge : MonoBehaviour
     private bool canLunge = true;
     private SpriteRenderer sr;
     private Animator animator;
+
+    private GameObject lungeIndicatorArrow;
+    private Coroutine IndicatorCoroutine;
+    private GameObject Boss;
     
 
 
@@ -53,12 +58,18 @@ public class BossLunge : MonoBehaviour
             if (!canLunge)
             {
                 
+
+
+
                 lungeTimer += Time.deltaTime;
 
                 if (lungeTimer >= lungeCooldown)
                 {
                     canLunge = true;
                     lungeTimer = 0f;
+
+                    
+
                 }
             }
 
@@ -70,6 +81,10 @@ public class BossLunge : MonoBehaviour
                 Time.deltaTime);
 
                 lungeTimeRemaining -= Time.deltaTime;
+
+
+                lungeIndicator();
+
                 
                 if (lungeTimeRemaining <= 0f)
                 {
@@ -77,8 +92,16 @@ public class BossLunge : MonoBehaviour
                     isLunging = false;
                 }
 
+
                 return;
+
             }
+
+            
+           
+
+
+
 
             // Chase player
             if (distance > attackRange)
@@ -106,6 +129,30 @@ public class BossLunge : MonoBehaviour
             }
         }
         
+    }
+
+
+    private void lungeIndicator()
+    {
+        if (IndicatorCoroutine != null)
+        {
+            StopCoroutine(IndicatorCoroutine);
+        }
+
+        IndicatorCoroutine = StartCoroutine(lungeArrowDelay(1f));
+
+      //  lungeIndicatorArrow = Instantiate(transform.position = Boss.transform.position;)
+
+       
+
+    }
+
+
+    IEnumerator lungeArrowDelay (float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        //GameObject.SetActive = false; 
     }
 }
 
