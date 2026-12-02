@@ -21,7 +21,7 @@ public class SlashAttackIndicator : MonoBehaviour
         {
             StopCoroutine(indicatorCoroutine);
         }
-
+        slashEndSfx();
         isFinished = true;
         indicatorEffect.SetActive(true);
         indicatorEffect.transform.Find("RadialProgressBar").GetComponent<CircularProgressBar>().
@@ -38,7 +38,7 @@ public class SlashAttackIndicator : MonoBehaviour
         indicatorEffect.SetActive(false);
         indicatorCoroutine = null;
 
-        slashEndSfx();
+       
     }
 
     private void slashEndSfx()
