@@ -88,7 +88,8 @@ MonoBehaviour:
   timeEnded: {fileID: 0}
   startingTime: 30
   timeIncrease: 30
-  waveCompleteUpTime: 2
+  waveCompleteUpTime: 4
+  completeCooldown: 0
   countdownTime: 0
 --- !u!114 &1653791540563855687
 MonoBehaviour:
@@ -104,8 +105,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   deathcanvas: {fileID: 0}
   deathText: {fileID: 0}
+  waveCountText: {fileID: 0}
+  winScreen: {fileID: 0}
   powerUpCounter: 0
-  powerUpSpawn: 8
   powerUps: []
   MaxHealthBoost: {fileID: 1420640227308985460, guid: f58377008b7b65545838ce3890f3d4c0, type: 3}
   DamageBoost: {fileID: 7451875730911871668, guid: 99286c3ae60cb2040858bdd58adf49c4, type: 3}
