@@ -3,23 +3,23 @@ using UnityEngine;
 using System.Collections;
 public class CutsceneManager : MonoBehaviour
 {
-    public GameObject backgroundBoss;
     public GameObject realBoss;
     public GameObject preBackground;
     public GameObject postBackground;
     public CinemachineImpulseSource cameraShake;
     [SerializeField] public Vector3 impulseVector;
-    
+    private Animator BossAnim;
     void Start()
     {
-        
+        BossAnim = GetComponent<Animator>();
     }
 
     public void WaveEnd(int waveNumber)
     {
+
         if (waveNumber == 0)
         {
-            cameraShake.GenerateImpulseWithVelocity(impulseVector);
+            BossAnim.SetTrigger("WaveEnd");
         }
 
         if (waveNumber == 1)
@@ -41,5 +41,10 @@ public class CutsceneManager : MonoBehaviour
         {
 
         }
+    }
+
+    public void CameraShake()
+    {
+        cameraShake.GenerateImpulseWithVelocity(impulseVector);
     }
 }
