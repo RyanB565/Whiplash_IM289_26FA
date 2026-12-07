@@ -16,6 +16,7 @@ public class Timer : MonoBehaviour
 
     private CapacitySystem capacitySystem;
     private GameManager gManager;
+    private CutsceneManager cutManager;
 
     void Start()
     {
@@ -27,6 +28,7 @@ public class Timer : MonoBehaviour
 
         capacitySystem = FindFirstObjectByType<CapacitySystem>();
         gManager = FindFirstObjectByType<GameManager>();
+        cutManager = FindFirstObjectByType<CutsceneManager>();
 
         if (startingTime == 0 || timeIncrease == 0 || waveCompleteUpTime == 0)
         {
@@ -64,6 +66,11 @@ public class Timer : MonoBehaviour
             timeEnded.text = "Wave Completed";
 
             capacitySystem.ClearEnemies();
+            
+            if (capacitySystem.Waves.Count != 0)
+            {
+                cutManager.WaveEnd(capacitySystem.currentWave);
+            }
 
             if (capacitySystem.Waves.Count == 0)
             {
@@ -88,6 +95,11 @@ public class Timer : MonoBehaviour
         timeEnded.text = "";
 
         gManager.WaveChange(capacitySystem.currentWave);
+        
+        if (capacitySystem.Waves.Count == 3)
+        {
+            cutManager.BossStart();
+        }
 
         yield return new WaitForSeconds(completeCooldown);
 
