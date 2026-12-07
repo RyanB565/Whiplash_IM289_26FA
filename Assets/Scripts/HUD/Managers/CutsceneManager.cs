@@ -4,47 +4,34 @@ using System.Collections;
 public class CutsceneManager : MonoBehaviour
 {
     public GameObject realBoss;
-    public GameObject preBackground;
-    public GameObject postBackground;
+    public GameObject Background;
+    public ParticleSystem rocks;
     public CinemachineImpulseSource cameraShake;
-    [SerializeField] public Vector3 impulseVector;
     private Animator BossAnim;
+
     void Start()
     {
-        BossAnim = GetComponent<Animator>();
+        BossAnim = gameObject.GetComponent<Animator>();
+        cameraShake = gameObject.GetComponent<CinemachineImpulseSource>();
     }
 
     public void WaveEnd(int waveNumber)
     {
 
-        if (waveNumber == 0)
+        if (waveNumber <= 3)
         {
-            BossAnim.SetTrigger("WaveEnd");
+            BossAnim.SetTrigger("BreakOut");
         }
 
-        if (waveNumber == 1)
+        else if (waveNumber == 3)
         {
-
-        }
-
-        if (waveNumber == 2)
-        {
-
-        }
-
-        if (waveNumber == 3)
-        {
-
-        }
-
-        if (waveNumber == 4)
-        {
-
+            BossAnim.SetTrigger("BreakOut");
         }
     }
 
     public void CameraShake()
     {
-        cameraShake.GenerateImpulseWithVelocity(impulseVector);
+        cameraShake.GenerateImpulse();
+        rocks.Play(true);
     }
 }

@@ -66,6 +66,11 @@ public class Timer : MonoBehaviour
             timeEnded.text = "Wave Completed";
 
             capacitySystem.ClearEnemies();
+            
+            if (capacitySystem.Waves.Count != 0)
+            {
+                cutManager.WaveEnd(capacitySystem.currentWave);
+            }
 
             if (capacitySystem.Waves.Count == 0)
             {
@@ -90,7 +95,6 @@ public class Timer : MonoBehaviour
         timeEnded.text = "";
 
         gManager.WaveChange(capacitySystem.currentWave);
-        cutManager.WaveEnd(capacitySystem.currentWave);
 
         yield return new WaitForSeconds(completeCooldown);
 
