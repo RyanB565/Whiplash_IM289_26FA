@@ -14,6 +14,7 @@ public class BossLunge : MonoBehaviour
     [SerializeField] private float lungeSpeed = 8f;
     [SerializeField] private float attackRange = 4f;
     [SerializeField] private AudioSource chomp;
+    
 
     private bool isLunging;
     private bool playerInRange;
@@ -25,15 +26,14 @@ public class BossLunge : MonoBehaviour
     private bool canLunge = true;
     private SpriteRenderer sr;
     private Animator animator;
+    private bool lungewait;
 
     [SerializeField]private GameObject lungeIndicatorArrow;
     private GameObject lungeArrow;
-    private Coroutine IndicatorCoroutine;
-   [SerializeField] private GameObject Boss;
+    [SerializeField] private GameObject Boss;
     private bool isWarning;
 
-    
-
+   
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -43,10 +43,7 @@ public class BossLunge : MonoBehaviour
         playerLoc = GameObject.FindGameObjectWithTag("Player").transform;
         enemyLoc = GetComponent<Transform>();
         chomp = GetComponent<AudioSource>();
-        
-
-
-
+   
     }
 
     // Update is called once per frame
@@ -60,20 +57,13 @@ public class BossLunge : MonoBehaviour
             // Handle cooldown
             if (!canLunge)
             {
-                
-
-
-
+              
                 lungeTimer += Time.deltaTime;
 
                 if (lungeTimer >= lungeCooldown)
-                {
-                   
+                {     
                     canLunge = true;
                     lungeTimer = 0f;
-
-                  
-
                 }
             }
 
@@ -81,8 +71,6 @@ public class BossLunge : MonoBehaviour
             if (isWarning && lungeArrow != null)
 
             {
-               
-
                 lungeArrow.transform.up = playerLoc.position - transform.position;
             }
 
@@ -90,26 +78,29 @@ public class BossLunge : MonoBehaviour
             // Handle lunge movement
             if (isLunging)
             {
-                
+                //yield return new WaitForSeconds(0.5f);
+
                 transform.position = Vector3.MoveTowards(transform.position, lungeTarget, lungeSpeed *
-                Time.deltaTime);
+                       Time.deltaTime);
 
                 lungeTimeRemaining -= Time.deltaTime;
-                
+
                 if (lungeTimeRemaining <= 0f)
+
                 {
-                    
                     isLunging = false;
-                    Debug.Log("Lunge Ended");
                 }
 
                 return;
 
+
+
+
+                //StartCoroutine(lunge());
+
             }
 
        
-
-
             // Chase player
             if (distance > attackRange)
             {
@@ -120,8 +111,7 @@ public class BossLunge : MonoBehaviour
                 }
 
                 lastPosition = transform.position;
-                transform.position = Vector3.MoveTowards(transform.position, playerLoc.position, moveSpeed *
-                Time.deltaTime);
+                transform.position = Vector3.MoveTowards(transform.position, playerLoc.position, moveSpeed * Time.deltaTime);
             }
             // Lunge if in range and cooldown is finished
             else if (canLunge && !isWarning)
@@ -145,9 +135,12 @@ public class BossLunge : MonoBehaviour
     {
         isWarning = true;
 
-        lungeArrow = Instantiate(lungeIndicatorArrow, transform.position, Quaternion.identity);
+        lungeArrow = Instantiate(lungeIndicatorArrow, transform.position + Vector3.right *3, Quaternion.identity);
 
-        yield return new WaitForSeconds(1f);
+        lungeArrow.transform.SetParent(transform);
+
+
+        yield return new WaitForSeconds(0.5f);
 
         Destroy(lungeArrow);
 
