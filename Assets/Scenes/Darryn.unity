@@ -2849,6 +2849,10 @@ PrefabInstance:
       propertyPath: statuseEfectSfx
       value: 
       objectReference: {fileID: 152995685}
+    - target: {fileID: 6552626647371974716, guid: 251b630a371a0c842844f9dcf04de19e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6936207614127132066, guid: 251b630a371a0c842844f9dcf04de19e, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -2865,6 +2869,10 @@ PrefabInstance:
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 2068519965}
+    - target: {fileID: 8787528336727722695, guid: 251b630a371a0c842844f9dcf04de19e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 310486654809066775, guid: 3e9689038ec4af148bdcc97d69444c10, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3015,6 +3023,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5778334390531987272, guid: c33ec6db9b5127b43bb029608a00aeb3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.3
+      objectReference: {fileID: 0}
     - target: {fileID: 6210338711971011166, guid: c33ec6db9b5127b43bb029608a00aeb3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3059,6 +3071,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Map Wall Colliders
       objectReference: {fileID: 0}
+    - target: {fileID: 8935477733265335571, guid: c33ec6db9b5127b43bb029608a00aeb3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3072,10 +3088,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 653802473652825829, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1635171999662282571, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -3096,25 +3108,13 @@ PrefabInstance:
       propertyPath: waveCountText
       value: 
       objectReference: {fileID: 1246778485}
-    - target: {fileID: 1653791540563855687, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: healthbarSlider
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 3141833219275155941, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: musicSource
       value: 
       objectReference: {fileID: 1096434521}
     - target: {fileID: 3141833219275155941, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: fadeDuration
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3141833219275155941, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: fadeInDuration
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3141833219275155941, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: fadeOutDuration
-      value: 5
+      propertyPath: musicVolume
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: timeEnded
@@ -3124,25 +3124,13 @@ PrefabInstance:
       propertyPath: timerText
       value: 
       objectReference: {fileID: 1020031190}
-    - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: startingTime
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: completeCooldown
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: completeWaveText
-      value: 
-      objectReference: {fileID: 1246778485}
     - target: {fileID: 6753181718142784061, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: 'waves.Array.data[0].availableEnemies.Array.data[0]'
+      propertyPath: bossSpawnLocation
       value: 
-      objectReference: {fileID: 11400000, guid: e63aefe06caeeab4ea176d5f37566520, type: 2}
-    - target: {fileID: 8598228621366742819, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6753181718142784061, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
+      propertyPath: minDistanceFromPlayer
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8639323596534013280, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: m_LocalPosition.x
