@@ -26,9 +26,12 @@ public class BossLunge : MonoBehaviour
     private SpriteRenderer sr;
     private Animator animator;
 
-    private GameObject lungeIndicatorArrow;
+    [SerializeField]private GameObject lungeIndicatorArrow;
+    private GameObject lungeArrow;
     private Coroutine IndicatorCoroutine;
-    private GameObject Boss;
+   [SerializeField] private GameObject Boss;
+    private bool isWarning;
+
     
 
 
@@ -65,13 +68,24 @@ public class BossLunge : MonoBehaviour
 
                 if (lungeTimer >= lungeCooldown)
                 {
+                   
                     canLunge = true;
                     lungeTimer = 0f;
 
-                    
+                  
 
                 }
             }
+
+
+            if (isWarning && lungeArrow != null)
+
+            {
+               
+
+                lungeArrow.transform.up = playerLoc.position - transform.position;
+            }
+
 
             // Handle lunge movement
             if (isLunging)
@@ -81,26 +95,19 @@ public class BossLunge : MonoBehaviour
                 Time.deltaTime);
 
                 lungeTimeRemaining -= Time.deltaTime;
-
-
-                lungeIndicator();
-
                 
                 if (lungeTimeRemaining <= 0f)
                 {
                     
                     isLunging = false;
+                    Debug.Log("Lunge Ended");
                 }
-
 
                 return;
 
             }
 
-            
-           
-
-
+       
 
 
             // Chase player
@@ -117,8 +124,11 @@ public class BossLunge : MonoBehaviour
                 Time.deltaTime);
             }
             // Lunge if in range and cooldown is finished
-            else if (canLunge)
+            else if (canLunge && !isWarning)
             {
+                StartCoroutine(lungeArrowDelay());
+
+
                 lungeTarget = playerLoc.position;
                 isLunging = true;
                 chomp.Play();
@@ -131,28 +141,27 @@ public class BossLunge : MonoBehaviour
         
     }
 
-
-    private void lungeIndicator()
+    IEnumerator lungeArrowDelay ()
     {
-        if (IndicatorCoroutine != null)
-        {
-            StopCoroutine(IndicatorCoroutine);
-        }
+        isWarning = true;
 
-        IndicatorCoroutine = StartCoroutine(lungeArrowDelay(1f));
+        lungeArrow = Instantiate(lungeIndicatorArrow, transform.position, Quaternion.identity);
 
-      //  lungeIndicatorArrow = Instantiate(transform.position = Boss.transform.position;)
+        yield return new WaitForSeconds(1f);
 
-       
+        Destroy(lungeArrow);
 
-    }
+        lungeTarget = playerLoc.position;
 
+        isLunging = true;
+        chomp.Play();
+        canLunge = false;
 
-    IEnumerator lungeArrowDelay (float delay)
-    {
-        yield return new WaitForSeconds(delay);
+        lungeTimeRemaining = lungeDuration;
+        lungeTimer = 0f;
 
-        //GameObject.SetActive = false; 
+        isWarning = false;
+
     }
 }
 
