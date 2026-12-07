@@ -354,6 +354,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2591168801812931034, guid: 251b630a371a0c842844f9dcf04de19e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 111812966}
+    - target: {fileID: 2591168801812931034, guid: 251b630a371a0c842844f9dcf04de19e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Ending
+      objectReference: {fileID: 0}
+    - target: {fileID: 2651913637282833754, guid: 251b630a371a0c842844f9dcf04de19e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3836580412062082218, guid: 251b630a371a0c842844f9dcf04de19e, type: 3}
       propertyPath: statuseEfectSfx
       value: 
@@ -3317,7 +3329,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8063817490768453922, guid: 4df0c1db5261d324b847f91b145228fd, type: 3}
+  m_Sprite: {fileID: -7441588579899462473, guid: 4df0c1db5261d324b847f91b145228fd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
