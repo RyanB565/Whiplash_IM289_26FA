@@ -95,6 +95,11 @@ public class Timer : MonoBehaviour
         timeEnded.text = "";
 
         gManager.WaveChange(capacitySystem.currentWave);
+        
+        if (capacitySystem.Waves.Count == 3)
+        {
+            cutManager.BossStart();
+        }
 
         yield return new WaitForSeconds(completeCooldown);
 
