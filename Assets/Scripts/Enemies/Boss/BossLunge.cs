@@ -116,16 +116,12 @@ public class BossLunge : MonoBehaviour
             // Lunge if in range and cooldown is finished
             else if (canLunge && !isWarning)
             {
+
+                
                 StartCoroutine(lungeArrowDelay());
 
 
-                lungeTarget = playerLoc.position;
-                isLunging = true;
-                chomp.Play();
-                canLunge = false;
-
-                lungeTimeRemaining = lungeDuration;
-                lungeTimer = 0f;
+                
             }
         }
         
@@ -134,13 +130,14 @@ public class BossLunge : MonoBehaviour
     IEnumerator lungeArrowDelay ()
     {
         isWarning = true;
+        
 
         lungeArrow = Instantiate(lungeIndicatorArrow, transform.position + Vector3.right *3, Quaternion.identity);
 
         lungeArrow.transform.SetParent(transform);
 
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
 
         Destroy(lungeArrow);
 

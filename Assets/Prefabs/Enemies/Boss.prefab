@@ -195,7 +195,7 @@ MonoBehaviour:
   lungeSpeed: 6
   attackRange: 3
   chomp: {fileID: 0}
-  lungeIndicatorArrow: {fileID: 986898528507423293, guid: 704c1c9999f63bd49a6857f7ceaf4794, type: 3}
+  lungeIndicatorArrow: {fileID: 4159990105873263144, guid: f1c38949fb16cad4783bc57e24c0822a, type: 3}
   Boss: {fileID: 1061556387646958145}
 --- !u!114 &1280165859132784529
 MonoBehaviour:
