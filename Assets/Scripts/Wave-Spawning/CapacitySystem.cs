@@ -17,7 +17,7 @@ public class CapacitySystem : MonoBehaviour
     }
 
     [Header("Waves")]
-    [SerializeField] private List<Wave> waves;
+    [SerializeField] public List<Wave> waves;
 
     [Header("Gerald(Boss) Settings")]
     [SerializeField] private GameObject bossPrefab;

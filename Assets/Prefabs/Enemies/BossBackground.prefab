@@ -11,7 +11,10 @@ GameObject:
   - component: {fileID: 4571385986747753622}
   - component: {fileID: 7284227179828869129}
   - component: {fileID: 8476461391640183375}
-  m_Layer: 0
+  - component: {fileID: 6708785975472805632}
+  - component: {fileID: 1723052091126548265}
+  - component: {fileID: 7145453127018017136}
+  m_Layer: 7
   m_Name: BossBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -4
+  m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1000637537113253703, guid: 5947cb8a77059944c93e0988e7887298, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -114,3 +117,138 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6708785975472805632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4084298524390122561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 3
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.8
+    ImpulseType: 0
+    DissipationRate: 0.25
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 100
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0, y: 0.5, z: 0}
+--- !u!114 &1723052091126548265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4084298524390122561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a259e462dc7ada44c87ba5613fd219e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneManager
+  realBoss: {fileID: 1061556387646958145, guid: d3c91c5eb320a21478e521794bbb3bd8, type: 3}
+  Background: {fileID: 0}
+  Background2: {fileID: -275431226043850513, guid: 0fa720560c9adbc408ec7def6ad7eb14, type: 3}
+  rocks: {fileID: 0}
+  cameraShake: {fileID: 0}
+  BreakShake: {x: 0, y: 0.1, z: 0}
+  BarsHit: {fileID: 0}
+  BarsBroken: {fileID: 0}
+--- !u!60 &7145453127018017136
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4084298524390122561}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.46, y: 1.3}
+    newSize: {x: 1.23, y: 0.65}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.9986868, y: -0.47114277}
+      - {x: 1.0043823, y: -0.2051294}
+      - {x: 1.0009686, y: 0.098782346}
+      - {x: 0.8544862, y: 0.38593912}
+      - {x: 0.752146, y: 0.49395227}
+      - {x: 0.59609765, y: 0.6134132}
+      - {x: 0.4759969, y: 0.6587672}
+      - {x: -0.47680783, y: 0.64390266}
+      - {x: -0.7648616, y: 0.49072868}
+      - {x: -1.0104795, y: 0.088524014}
+      - {x: -1.0009637, y: -0.53643227}
+      - {x: -0.91901267, y: -0.619511}
+      - {x: -0.8402601, y: -0.6452937}
+      - {x: 0.84901756, y: -0.64961195}
+      - {x: 0.9312087, y: -0.58902204}
+  m_UseDelaunayMesh: 1

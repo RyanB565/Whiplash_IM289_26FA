@@ -10,7 +10,6 @@ public class Timer : MonoBehaviour
     [SerializeField] private float timeIncrease;
     [SerializeField] private float waveCompleteUpTime;
     [SerializeField] private float completeCooldown;
-
     public float countdownTime;
     private bool timeFinished;
 
@@ -96,13 +95,12 @@ public class Timer : MonoBehaviour
 
         gManager.WaveChange(capacitySystem.currentWave);
         
-        if (capacitySystem.Waves.Count == 3)
+        yield return new WaitForSeconds(completeCooldown);
+
+        if (capacitySystem.currentWave == 3)
         {
             cutManager.BossStart();
         }
-
-        yield return new WaitForSeconds(completeCooldown);
-
         WaveTimer();
     }
 

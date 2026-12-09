@@ -30,7 +30,7 @@ public class CutsceneManager : MonoBehaviour
             BossAnim.SetTrigger("WaveEnd");
         }
 
-        else if (waveNumber == 3)
+        if (waveNumber == 3)
         {
             BossAnim.SetTrigger("BreakOut");
         }
