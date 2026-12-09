@@ -2126,10 +2126,10 @@ MonoBehaviour:
 
     SpaceBar = Slash Attack
 
-    Z + X = AOE
+    Z/X = AOE
     Soul Attack
 
-    Q + C = Open Stats
+    Q/C = Open Stats
 
 '
   m_isRightToLeft: 0
