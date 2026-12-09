@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Scenes/Builds/Starting Scene.unity
     guid: 4de0503896ab49f4cbb20aa2aa4e71a0
   - enabled: 1
-    path: Assets/Scenes/Builds/Beta Build.unity
-    guid: 4520ec70f9b2257408512a661dc72234
+    path: Assets/Scenes/Builds/GM Build.unity
+    guid: 546703c28e523074a84986606680936d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class GameManager : MonoBehaviour
     public GameObject MaxHealthBoost;
     public GameObject DamageBoost;
     public GameObject SpeedBoost;
+    public InputAction PauseMenu;
 
     private PlayerController controller;
     private CapacitySystem capacitySystem;
@@ -30,6 +32,8 @@ public class GameManager : MonoBehaviour
     {
         controller = FindFirstObjectByType<PlayerController>();
         capacitySystem = FindFirstObjectByType<CapacitySystem>();
+        PauseMenu = InputSystem.actions.FindAction("Pause");
+        PauseMenu.performed += PauseMenu_performed;
 
         powerUpCounter = 0;
         powerUps.Add(MaxHealthBoost);
@@ -43,6 +47,25 @@ public class GameManager : MonoBehaviour
         deathcanvas.enabled = false;
         winScreen.SetActive(false);
         waveCountText.enabled = true;
+    }
+
+    private void PauseMenu_performed(InputAction.CallbackContext obj)
+    {
+       var p =FindObjectOfType<PauseMenu>(true);
+        if (p == null)
+        {
+            return; 
+        }
+        else
+        {
+            p.gameObject.SetActive(true);
+            Time.timeScale = 0;
+        }
+    }
+    private void OnDestroy()
+    {
+        PauseMenu.performed -= PauseMenu_performed;
+
     }
 
     // Update is called once per frame
