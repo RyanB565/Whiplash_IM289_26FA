@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 
 public class CapacitySystem : MonoBehaviour
@@ -23,21 +22,22 @@ public class CapacitySystem : MonoBehaviour
     [SerializeField] private GameObject bossPrefab;
     [SerializeField] private Transform bossSpawnLocation;
 
-    [Header("Spawn Locations")]
-    [Tooltip("Drag your empty 2D GameObjects here to act as spawn points.")]
-    [SerializeField] private Transform[] spawnPoints;
+    [Header("Random Spawn Area")]
+    [SerializeField] private Vector2 spawnAreaCenter = Vector2.zero;
+    [SerializeField] private Vector2 spawnAreaSize = new Vector2(18f, 9.5f);
 
+    [Header("Spawn Settings")]
     [SerializeField] private float spawnDelay;
+    [SerializeField] private float minDistanceFromPlayer = 4f;
 
     [SerializeField] private List<GameObject> spawnedEnemies = new List<GameObject>();
 
-    
     private Dictionary<GameObject, int> enemiesCosts =
         new Dictionary<GameObject, int>();
 
     public int currentWave = 0;
     private int currentCapacity;
-            
+    private Transform player;
     private Timer time;
     private GameManager gManager;
     private MusicManager backgroundMusic;
@@ -57,8 +57,9 @@ public class CapacitySystem : MonoBehaviour
         if (Waves.Count == 1)
         {
             Debug.Log("Game Ended: Please add 5 total waves");
-           
         }
+
+        player = GameObject.FindGameObjectWithTag("Player")?.transform;
     }
 
     private void FixedUpdate()
@@ -67,6 +68,33 @@ public class CapacitySystem : MonoBehaviour
         {
             gManager.PlayerDeath();
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(spawnAreaCenter, spawnAreaSize);
+    }
+
+    private Vector3 GetRandomSpawnPosition()
+    {
+        Vector3 pos = Vector3.zero;
+
+        for (int i = 0; i < 10; i++)
+        {
+            pos = new Vector3(
+                Random.Range(spawnAreaCenter.x - spawnAreaSize.x / 2f, spawnAreaCenter.x + spawnAreaSize.x / 2f),
+                Random.Range(spawnAreaCenter.y - spawnAreaSize.y / 2f, spawnAreaCenter.y + spawnAreaSize.y / 2f),
+                0f
+            );
+
+            if (player == null || Vector2.Distance(pos, player.position) >= minDistanceFromPlayer)
+            {
+                break;
+            }
+        }
+
+        return pos;
     }
 
     #region Wave System w/ Timer
@@ -162,21 +190,7 @@ public class CapacitySystem : MonoBehaviour
             return;
         }
 
-        Vector3 spawnPosition = Vector3.zero;
-
-        // Pick a random spawn point.
-        if (spawnPoints != null && spawnPoints.Length > 0)
-        {
-            int randomPointIndex =
-                Random.Range(0, spawnPoints.Length);
-
-            spawnPosition =
-                spawnPoints[randomPointIndex].position;
-        }
-        else
-        {
-            Debug.LogWarning("No spawn points assigned! Spawning at (0,0,0) by default.");
-        }
+        Vector3 spawnPosition = GetRandomSpawnPosition();
 
         // Create the Enemy.
         GameObject newEnemies = Instantiate(
@@ -193,6 +207,8 @@ public class CapacitySystem : MonoBehaviour
             newEnemies,
             enemies.capacityCost
         );
+
+
     }
 
     public void ClearEnemies()

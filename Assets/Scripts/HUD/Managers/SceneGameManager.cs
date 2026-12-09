@@ -7,6 +7,11 @@ using UnityEditor;
 
 public class SceneGameManager : MonoBehaviour
 {
+    private void Start()
+    {
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
     public void PlayGame()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -14,6 +19,12 @@ public class SceneGameManager : MonoBehaviour
         {
             SceneManager.LoadScene(currentSceneIndex + 1);
         }
+    }
+
+    public void OnApplicationQuit()
+    {
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
     }
 
     public void ExitGame()
