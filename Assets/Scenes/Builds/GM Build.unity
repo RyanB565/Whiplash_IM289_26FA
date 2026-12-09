@@ -6261,7 +6261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6893237679041466482, guid: f3740e1221c036c4aa5d3a009872af89, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.24
+      value: -3.09
       objectReference: {fileID: 0}
     - target: {fileID: 6893237679041466482, guid: f3740e1221c036c4aa5d3a009872af89, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7711,7 +7711,11 @@ MonoBehaviour:
   HealthUpText: {fileID: 2390706617646242898, guid: b445cc98f85eeae42aba2f316475afbb, type: 3}
   HeartUpText: {fileID: 8519881658653590346, guid: 489ceca9f557c484aa12a8549e8645bb, type: 3}
   SpeedUpText: {fileID: 3249559348838105657, guid: 30c281a24499d5040ba74184c22a9bea, type: 3}
+<<<<<<< HEAD
   DamageUpText: {fileID: 7451875730911871668, guid: 99286c3ae60cb2040858bdd58adf49c4, type: 3}
+=======
+  DamageUpText: {fileID: 3431170458224964139, guid: 1a5e51720a6aacb4f9f33a6727001832, type: 3}
+>>>>>>> main
 --- !u!114 &1052470628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29594,6 +29598,14 @@ PrefabInstance:
     - target: {fileID: 3448007413258739955, guid: c33ec6db9b5127b43bb029608a00aeb3, type: 3}
       propertyPath: m_IsTrigger
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4303327368937825222, guid: c33ec6db9b5127b43bb029608a00aeb3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4303327368937825222, guid: c33ec6db9b5127b43bb029608a00aeb3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.26
       objectReference: {fileID: 0}
     - target: {fileID: 4414019770076952853, guid: c33ec6db9b5127b43bb029608a00aeb3, type: 3}
       propertyPath: m_Layer
