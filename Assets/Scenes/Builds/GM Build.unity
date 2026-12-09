@@ -6336,11 +6336,11 @@ PrefabInstance:
       objectReference: {fileID: 1737604988}
     - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: startingTime
-      value: 2
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: timeIncrease
-      value: 2
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: waveCompleteUpTime
