@@ -195,6 +195,8 @@ MonoBehaviour:
   lungeSpeed: 6
   attackRange: 3
   chomp: {fileID: 0}
+  lungeIndicatorArrow: {fileID: 4159990105873263144, guid: f1c38949fb16cad4783bc57e24c0822a, type: 3}
+  Boss: {fileID: 1061556387646958145}
 --- !u!114 &1280165859132784529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -628,7 +630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloatingHealthBar
   healthbarSlider: {fileID: 7017843339628840628}
-  camera: {fileID: 0}
+  mainCamera: {fileID: 0}
   target: {fileID: 1437938203061332312}
   barPositionOffset: {x: 0, y: 3, z: 0}
 --- !u!1 &7623484256956989170
