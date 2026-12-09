@@ -6529,7 +6529,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: timeIncrease
-      value: 30
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3152797506666075612, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: waveCompleteUpTime
@@ -7928,7 +7928,7 @@ MonoBehaviour:
   HealthUpText: {fileID: 2390706617646242898, guid: b445cc98f85eeae42aba2f316475afbb, type: 3}
   HeartUpText: {fileID: 8519881658653590346, guid: 489ceca9f557c484aa12a8549e8645bb, type: 3}
   SpeedUpText: {fileID: 3249559348838105657, guid: 30c281a24499d5040ba74184c22a9bea, type: 3}
-  DamageUpText: {fileID: 7451875730911871668, guid: 99286c3ae60cb2040858bdd58adf49c4, type: 3}
+  DamageUpText: {fileID: 3431170458224964139, guid: 1a5e51720a6aacb4f9f33a6727001832, type: 3}
 --- !u!114 &1052470628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13737,7 +13737,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8272236961217927416, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8789010363100950658, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
