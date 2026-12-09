@@ -5515,6 +5515,23 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &259090036 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8272236961217927416, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
+  m_PrefabInstance: {fileID: 764161099}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &259090037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259090036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08831da7dc3eb51469d7cd6d5156b0f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
 --- !u!1 &293537652
 GameObject:
   m_ObjectHideFlags: 0
@@ -6486,6 +6503,10 @@ PrefabInstance:
       propertyPath: waveCountText
       value: 
       objectReference: {fileID: 1737604984}
+    - target: {fileID: 1653791540563855687, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
+      propertyPath: PauseMenu.m_Name
+      value: Pause Menu
+      objectReference: {fileID: 0}
     - target: {fileID: 3141833219275155941, guid: 5cb7d229e28805d468cd2a8911877e22, type: 3}
       propertyPath: musicSource
       value: 
@@ -7046,7 +7067,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8272236961217927416, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8789010363100950658, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -7062,7 +7083,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2710800854762465168, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 355095144}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8272236961217927416, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 259090037}
   m_SourcePrefab: {fileID: 100100000, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
 --- !u!224 &764161100 stripped
 RectTransform:
