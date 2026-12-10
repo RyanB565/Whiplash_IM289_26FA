@@ -51,7 +51,7 @@ public class GameManager : MonoBehaviour
 
     private void PauseMenu_performed(InputAction.CallbackContext obj)
     {
-       var p =FindObjectOfType<PauseMenu>(true);
+        var p = FindObjectOfType<PauseMenu>(true);
         if (p == null)
         {
             return; 
@@ -62,6 +62,7 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 0;
         }
     }
+
     private void OnDestroy()
     {
         PauseMenu.performed -= PauseMenu_performed;
