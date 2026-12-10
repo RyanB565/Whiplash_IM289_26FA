@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 578872675466326764}
   - component: {fileID: 221104402453959621}
   m_Layer: 5
-  m_Name: Play Agian
+  m_Name: Resume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -173,7 +173,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -313, y: -396}
+  m_AnchoredPosition: {x: -510, y: -396}
   m_SizeDelta: {x: 295.82373, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1481975369929255350
@@ -197,7 +197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3115283, g: 0.9386792, b: 0.053132802, a: 1}
+  m_Color: {r: 0.054901972, g: 0.9372549, b: 0.26587927, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -465,7 +465,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.9481132, g: 0.9302243, b: 0.9302243, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -518,7 +518,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 293, y: -396}
+  m_AnchoredPosition: {x: 491, y: -396}
   m_SizeDelta: {x: 295.8237, y: 105.8938}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4596522742185359598
@@ -676,7 +676,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.066037714, g: 0.057004254, b: 0.057004254, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -705,6 +705,7 @@ GameObject:
   - component: {fileID: 6276077845819100687}
   - component: {fileID: 1444033559998266075}
   - component: {fileID: 2606110023334194878}
+  - component: {fileID: 4150069906421827560}
   m_Layer: 5
   m_Name: Death Screen
   m_TagString: Untagged
@@ -795,3 +796,15 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &4150069906421827560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8272236961217927416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08831da7dc3eb51469d7cd6d5156b0f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
