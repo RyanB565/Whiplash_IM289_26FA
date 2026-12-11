@@ -54,6 +54,7 @@ public class GameManager : MonoBehaviour
         var p = FindObjectOfType<PauseMenu>(true);
         if (p == null)
         {
+           
             return; 
         }
         else
@@ -87,6 +88,20 @@ public class GameManager : MonoBehaviour
         controller.deathStop();
         Time.timeScale = 0f;
         winScreen.SetActive(true);
+    }
+
+    public void ResumeGame()
+    {
+        Time.timeScale = 1f;
+    }
+
+    public void MainMenu()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        if (currentSceneIndex < SceneManager.sceneCountInBuildSettings - 1)
+        {
+            SceneManager.LoadScene(currentSceneIndex - 1);
+        }
     }
 
     #region Wave System Methods
