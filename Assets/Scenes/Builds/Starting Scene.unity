@@ -3504,6 +3504,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1741113082}
   - component: {fileID: 1741113083}
+  - component: {fileID: 1741113084}
   m_Layer: 0
   m_Name: SceneGameManager
   m_TagString: Untagged
@@ -3538,6 +3539,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1002ffc088a844a91f2830af4c6873, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneGameManager
+--- !u!114 &1741113084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741113080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f568092e844a1c4a800850ff85e4a2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForceQuit
 --- !u!1 &1750520948
 GameObject:
   m_ObjectHideFlags: 0
