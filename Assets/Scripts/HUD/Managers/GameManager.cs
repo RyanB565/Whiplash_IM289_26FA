@@ -92,13 +92,15 @@ public class GameManager : MonoBehaviour
 
     public void ResumeGame()
     {
+        var p = FindObjectOfType<PauseMenu>(true);
         Time.timeScale = 1f;
+        p.gameObject.SetActive(false);
     }
 
     public void MainMenu()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        if (currentSceneIndex < SceneManager.sceneCountInBuildSettings - 1)
+        if (currentSceneIndex < SceneManager.sceneCountInBuildSettings + 1)
         {
             SceneManager.LoadScene(currentSceneIndex - 1);
         }
