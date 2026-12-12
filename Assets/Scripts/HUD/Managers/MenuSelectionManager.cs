@@ -5,7 +5,6 @@ public class MenuSelectionManager : MonoBehaviour
 {
     [SerializeField] private GameObject firstSelectedButton;
 
-    // Runs automatically whenever this UI panel is enabled
     private void OnEnable()
     {
         SetInitialSelection();

@@ -13433,6 +13433,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Death Screen
       objectReference: {fileID: 0}
+    - target: {fileID: 8272236961217927416, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8789010363100950658, guid: 602b2304296348c459f46def9b8cbfa1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -30790,7 +30794,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd204e511621a0742b13c8f8a4a5627b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSelectionManager
-  firstSelectedButton: {fileID: 3693410374833955446}
+  firstSelectedButton: {fileID: 7424362361537012752}
 --- !u!114 &8789010362471537865
 MonoBehaviour:
   m_ObjectHideFlags: 0
