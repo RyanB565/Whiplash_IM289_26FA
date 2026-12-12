@@ -53,8 +53,7 @@ public class GameManager : MonoBehaviour
     {
         var p = FindObjectOfType<PauseMenu>(true);
         if (p == null)
-        {
-           
+        {      
             return; 
         }
         else
@@ -67,7 +66,6 @@ public class GameManager : MonoBehaviour
     private void OnDestroy()
     {
         PauseMenu.performed -= PauseMenu_performed;
-
     }
 
     // Update is called once per frame
