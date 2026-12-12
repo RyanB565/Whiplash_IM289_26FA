@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] private Canvas deathcanvas;
+    [SerializeField] private GameObject deathcanvas;
     [SerializeField] private TextMeshProUGUI deathText;
     [SerializeField] private TextMeshProUGUI waveCountText;
     [SerializeField] private GameObject winScreen;
@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
         powerUps.Add(SpeedBoost);
         powerUps.Add(SpeedBoost);
 
-        deathcanvas.enabled = false;
+        deathcanvas.SetActive(false);
         winScreen.SetActive(false);
         waveCountText.enabled = true;
     }
@@ -78,7 +78,7 @@ public class GameManager : MonoBehaviour
     {
         controller.deathStop();
         Time.timeScale = 0f;
-        deathcanvas.enabled = true;  
+        deathcanvas.SetActive(true);
     }
 
     public void WinScreen ()
